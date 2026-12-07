@@ -23,11 +23,11 @@ Tested from a control node against a managed host in a lab environment.
 
 PLAY RECAP: ok=4, changed=3, unreachable=0, failed=0
 
-![Playbook run](2-run-output.jpeg)
+![Playbook run](3-browser-result.jpeg)
 
 The homepage served by nginx:
 
-![Browser result](3-browser-result.jpeg)
+![Browser result](2-run-output.jpeg)
 
 ## Notes
 - The lab host uses dnf, so the package task uses the dnf module. On Debian or Ubuntu systems, use the apt module instead.
