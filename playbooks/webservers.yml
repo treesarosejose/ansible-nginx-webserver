@@ -1,0 +1,21 @@
+---
+- name: Install and configure nginx
+  hosts: web
+  become: true
+  vars:
+    nginx_port: 80
+  tasks:
+    - name: Install nginx
+      dnf:
+        name: nginx
+        state: present
+        update_cache: true
+    - name: Deploy custom homepage
+      copy:
+        content: "welcome from {{ inventory_hostname }}"
+        dest: /usr/share/nginx/html/index.html
+    - name: Ensure nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: true
